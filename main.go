@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	t "formatter/formatter"
 )
 
 func ReadAndWrite() {
@@ -35,6 +36,7 @@ func ReadAndWrite() {
 	}
 	for reader.Scan(){
 		text := reader.Text()
+		text = t.Headings(text)
 		writer.WriteString(text);writer.WriteString("\n")
 	}
 	writer.Flush()
