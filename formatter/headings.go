@@ -6,9 +6,12 @@ import (
 
 func Headings(text string) string {
 	eachText := strings.Fields(text)
-	chars := ""
-	title := ""
-	if strings.HasPrefix(eachText[0], "#") {
+	if len(eachText) == 0 {
+		return ""
+	}
+	if strings.HasPrefix(text, "#") {
+		chars := ""
+		title := ""
 		for _, char := range eachText[0] {
 			if string(char) == "#" {
 				chars += string(char)
@@ -16,8 +19,7 @@ func Headings(text string) string {
 				title += string(char)
 			}
 		}
+		eachText[0] = (chars + " " + title)
 	}
-	eachText[0] = (chars+" "+ title)
 	return strings.Join(eachText, " ")
 }
-

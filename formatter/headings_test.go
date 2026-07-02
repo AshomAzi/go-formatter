@@ -5,8 +5,8 @@ import (
 )
 
 func TestHeading(t *testing.T) {
-	got := Headings("##title")
-	expected := "## title"
+	got := Headings("##Title")
+	expected := "Title"
 	if got != expected {
 		t.Errorf("Expected %q, got %q", got, expected)
 	}
