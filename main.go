@@ -38,6 +38,7 @@ func ReadAndWrite() {
 		text := reader.Text()
 		text = t.Headings(text)
 		text = t.List(text)
+		text = t.Links(text)
 		writer.WriteString(text);writer.WriteString("\n")
 	}
 	writer.Flush()

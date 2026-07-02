@@ -1,7 +1,6 @@
 package formatter
 
 import (
-	"fmt"
 	"strings"
 )
 
@@ -25,13 +24,13 @@ func List(input string) string {
 			eachText[0] = chars + " " + word
 		}
 		if len(eachText[0]) == 1 {
-			eachText[0]="-"
+			eachText[0] = "-"
 		}
 	}
 	newString := strings.Fields(strings.Join(eachText, " "))
 	return strings.Join(newString, " ")
 }
 
-func main() {
-	fmt.Println(List("*First item with asterisk"))
-}
+// func main() {
+// 	fmt.Println(List("*First item with asterisk"))
+// }
