@@ -29,7 +29,7 @@ Check this [Go Docs]( https://go.dev )   => Check this [Go Docs](https://go.dev)
 And this [Site](  https://example.com  ) => And this [Site](https://example.com)
 No change here: [Ok](httpe://ok.com)     => No change here: [Ok](httpe://ok.com)
 ```
-4. **Blank lines**: Collapse 3 or more consecutive blank lin between each other down to two. Keep paragraphs separated, but don't leave huge gaps
+4. **Blank lines**: Collapse 3 or more consecutive blank line between each other down to two. Keep paragraphs separated, but don't leave huge gaps
 
 ```console
 Paragraph one.

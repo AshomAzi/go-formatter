@@ -3,8 +3,8 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"os"
 	t "formatter/formatter"
+	"os"
 )
 
 func ReadAndWrite() {
@@ -17,7 +17,7 @@ func ReadAndWrite() {
 
 	file1, err := os.Open(files[1])
 	if err != nil {
-		fmt.Println(fmt.Errorf("%q", err)) 
+		fmt.Println(fmt.Errorf("%q", err))
 		return
 	}
 	file2, err := os.Create(files[2])
@@ -34,12 +34,26 @@ func ReadAndWrite() {
 	if reader.Err() != nil {
 		fmt.Println(fmt.Errorf("%q", reader.Err()))
 	}
-	for reader.Scan(){
+	count := 0
+	for reader.Scan() {
 		text := reader.Text()
-		text = t.Headings(text)
-		text = t.List(text)
-		text = t.Links(text)
-		writer.WriteString(text);writer.WriteString("\n")
+		if len(text) < 1 {
+			if count < 2 {
+				text = t.Blanks(text)
+				count++
+			} else {
+				continue
+			}
+		}
+		if len(text) > 0 {
+			count = 0
+			text = t.Headings(text)
+			text = t.List(text)
+			text = t.Links(text)
+			writer.WriteString(text)
+			// writer.WriteString("\n")
+		}
+		writer.WriteString("\n")
 	}
 	writer.Flush()
 }
