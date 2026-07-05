@@ -51,7 +51,6 @@ func ReadAndWrite() {
 			text = t.List(text)
 			text = t.Links(text)
 			writer.WriteString(text)
-			// writer.WriteString("\n")
 		}
 		writer.WriteString("\n")
 	}
